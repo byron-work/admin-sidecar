@@ -1,0 +1,22 @@
+name: admin-sidecar
+metadata:
+  template: admin-sidecar
+services:
+  api:
+    project: ./api
+    language: py
+    host: appservice
+  spa:
+    project: ./spa
+    language: js
+    host: staticwebapp
+infra:
+  provider: bicep
+  path: ./infra
+hooks:
+  preprovision:
+    shell: sh
+    run: ./scripts/entra-preprovision.sh
+  postprovision:
+    shell: sh
+    run: ./scripts/wire-appsettings.sh
